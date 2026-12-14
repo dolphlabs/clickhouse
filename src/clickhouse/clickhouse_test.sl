@@ -305,6 +305,7 @@ fn test_mock_server_end_to_end() {
     assert(st.last_query_id == "trace-42");
     assert(strings.contains(st.last_path, "param_min_id=1"), st.last_path);
     assert(strings.contains(st.last_path, "max_execution_time=10"), st.last_path);
+    assert(strings.contains(st.last_path, "output_format_json_quote_64bit_integers=0"), st.last_path);
 
     // 5. Bulk insert JSON rows.
     let ins_rows = [

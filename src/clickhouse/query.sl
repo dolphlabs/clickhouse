@@ -176,13 +176,22 @@ pub fn query_lines(c: Client, sql: str, opts: QueryOptions, deadline: until) -> 
 }
 
 // Query with FORMAT JSONEachRow and decode each NDJSON line into T.
+// Sets output_format_json_quote_64bit_integers=0 by default so Int64/UInt64
+// columns decode directly into slang `int` fields (unless overridden).
 pub fn query_json_rows_with[T](c: Client, sql: str, opts: QueryOptions, deadline: until) -> result[[T], str] {
+    let merged_settings: map[str]str = {};
+    if !has(c.config.settings, "output_format_json_quote_64bit_integers") {
+        merged_settings["output_format_json_quote_64bit_integers"] = "0";
+    }
+    for k, v in opts.settings {
+        merged_settings[k] = v;
+    }
     let run_opts = QueryOptions {
         query_id: opts.query_id,
         database: opts.database,
         format: "JSONEachRow",
         params: opts.params,
-        settings: opts.settings,
+        settings: merged_settings,
         session_id: opts.session_id,
         use_gzip: opts.use_gzip,
     };

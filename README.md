@@ -9,7 +9,7 @@ and server error codes, and fails over across multiple cluster endpoints.
 Needs slang 0.3.0 or later.
 
 ```
-pkg clickhouse git https://github.com/dolphlabs/clickhouse.git tag v0.1.0 dir src/clickhouse
+pkg clickhouse git https://github.com/dolphlabs/clickhouse.git tag v0.1.1 dir src/clickhouse
 ```
 
 ```slang
